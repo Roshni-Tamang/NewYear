@@ -1,0 +1,619 @@
+
+/* GREEN DREAMY WELCOME PAGE */
+
+/* Remove default browser spacing */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.welcome-page {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+/* Background image */
+
+.background-slot {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.background-picture {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Soft green overlay */
+
+.background-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        135deg,
+        rgba(14, 42, 25, 0.30),
+        rgba(30, 65, 38, 0.18),
+        rgba(10, 35, 24, 0.40)
+    );
+}
+
+/* Dreamy welcome frame */
+
+.welcome-frame {
+    position: relative;
+    z-index: 2;
+
+    width: min(650px, 90vw);
+    min-height: 480px;
+
+    padding: 60px 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #fff9e9;
+
+    border: 2px solid rgba(255, 255, 235, 0.9);
+
+    border-radius:
+        48% 52% 43% 57% /
+        42% 45% 55% 58%;
+
+    background: rgba(23, 54, 34, 0.20);
+    backdrop-filter: blur(3px);
+
+    box-shadow: 0 0 40px rgba(230, 255, 210, 0.15);
+}
+
+/* Small heading */
+
+.welcome-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: #f0e9c9;
+}
+
+/* Main heading */
+
+.welcome-frame h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+/* Description */
+
+.welcome-description {
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 350px;
+    color: #f4f0dc;
+    margin-bottom: 30px;
+}
+
+/* Yellow circle */
+
+.surprise-button {
+    width: 135px;
+    height: 135px;
+
+    border-radius: 50%;
+    background: #f4d986;
+    color: #435039;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+
+    box-shadow: 0 0 35px rgba(255, 231, 155, 0.4);
+
+    transition: 0.3s ease;
+    animation: gentle-float 3s ease-in-out infinite;
+}
+
+.surprise-button:hover {
+    background: #ffedaa;
+    transform: scale(1.08);
+}
+
+.surprise-button .arrow {
+    font-size: 20px;
+}
+
+/* Small note */
+
+.click-note {
+    margin-top: 25px;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: #f5e9ce;
+}
+
+/* Floating animation */
+
+@keyframes gentle-float {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+
+/* =====================================
+   SECOND PAGE - GREETING CARD
+===================================== */
+
+.memory-page {
+    min-height: 100vh;
+    width: 100%;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 80px 20px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #536b47,
+            #263f2d 65%,
+            #14271d
+        );
+}
+
+/* Soft dreamy background glow */
+
+.memory-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 20% 20%,
+        rgba(205, 226, 157, 0.15), transparent 35%),
+        radial-gradient(circle at 80% 80%,
+        rgba(185, 207, 139, 0.12), transparent 35%);
+
+    pointer-events: none;
+}
+
+
+/* =====================================
+   FLOATING PHOTOGRAPHS
+===================================== */
+
+.photo {
+    position: absolute;
+
+    width: 175px;
+    height: 215px;
+
+    padding: 9px;
+
+    background: #fff9eb;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.3);
+
+    z-index: 1;
+
+    animation: photo-float 5s ease-in-out infinite;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+/* Photo positions */
+
+.photo-one {
+    top: 6%;
+    left: 10%;
+    transform: rotate(-12deg);
+}
+
+.photo-two {
+    top: 9%;
+    right: 12%;
+    transform: rotate(10deg);
+    animation-delay: 1s;
+}
+
+.photo-three {
+    bottom: 8%;
+    left: 16%;
+    transform: rotate(8deg);
+    animation-delay: 2s;
+}
+
+.photo-four {
+    bottom: 7%;
+    right: 15%;
+    transform: rotate(-10deg);
+    animation-delay: 1.5s;
+}
+
+.photo-five {
+    top: 40%;
+    left: 3%;
+    transform: rotate(-8deg);
+    animation-delay: 0.5s;
+}
+
+.photo-six {
+    top: 42%;
+    right: 3%;
+    transform: rotate(9deg);
+    animation-delay: 2.5s;
+}
+
+
+/* =====================================
+   CENTRAL GREETING CARD
+===================================== */
+
+.greeting-card {
+    position: relative;
+    z-index: 5;
+
+    width: min(480px, 90vw);
+    min-height: 550px;
+
+    padding: 45px;
+
+    background: #fff9ed;
+    color: #40513b;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35);
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e7dcc6;
+}
+
+/* Date */
+
+.card-date {
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-bottom: 25px;
+
+    color: #8b9876;
+}
+
+/* Greeting */
+
+.greeting-card h1 {
+    font-family: 'Caveat', cursive;
+
+    font-size: 48px;
+    font-weight: 500;
+
+    margin-bottom: 12px;
+}
+
+/* Decorative divider */
+
+.card-divider {
+    color: #b5a66c;
+
+    margin-bottom: 25px;
+
+    font-size: 18px;
+}
+
+/* Message */
+
+.card-message {
+    font-family: 'Playfair Display', serif;
+
+    font-size: 14px;
+    line-height: 2;
+
+    max-width: 330px;
+
+    color: #5b604d;
+}
+
+/* Signature */
+
+.card-signature {
+    margin-top: 25px;
+
+    font-family: 'Caveat', cursive;
+
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.card-signature span {
+    font-size: 26px;
+}
+
+/* New Year heading */
+
+.greeting-card h2 {
+    margin-top: 35px;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 25px;
+    font-weight: 500;
+
+    color: #829365;
+}
+
+
+/* =====================================
+   BACK BUTTON
+===================================== */
+
+.back-button {
+    position: absolute;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    text-decoration: none;
+
+    color: #f5f0df;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    padding: 12px 22px;
+
+    border: 1px solid rgba(255, 255, 235, 0.5);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(8px);
+
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: #f5f0df;
+    color: #30452e;
+}
+
+
+/* =====================================
+   FLOATING ANIMATION
+===================================== */
+
+@keyframes photo-float {
+
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -14px;
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 700px) {
+
+    .photo {
+        width: 105px;
+        height: 135px;
+    }
+
+    .photo-one {
+        top: 3%;
+        left: 3%;
+    }
+
+    .photo-two {
+        top: 3%;
+        right: 3%;
+    }
+
+    .photo-three {
+        bottom: 5%;
+        left: 3%;
+    }
+
+    .photo-four {
+        bottom: 5%;
+        right: 3%;
+    }
+
+    .photo-five,
+    .photo-six {
+        display: none;
+    }
+
+    .greeting-card {
+        padding: 30px 20px;
+        min-height: 470px;
+    }
+
+    .memory-page {
+        padding: 90px 10px;
+    }
+
+}
+
+/* Additional photo positions */
+
+.photo-seven {
+    top: 25%;
+    left: 17%;
+    transform: rotate(12deg);
+    animation-delay: 1.2s;
+}
+
+.photo-eight {
+    top: 25%;
+    right: 17%;
+    transform: rotate(-12deg);
+    animation-delay: 2s;
+}
+
+.photo-nine {
+    bottom: 25%;
+    left: 8%;
+    transform: rotate(-14deg);
+    animation-delay: 0.8s;
+}
+
+.photo-ten {
+    bottom: 25%;
+    right: 8%;
+    transform: rotate(14deg);
+    animation-delay: 1.8s;
+}
+
+/* Keep all photos behind the greeting card */
+
+.photo {
+    position: absolute;
+
+    width: 175px;
+    height: 215px;
+
+    padding: 10px 10px 24px;
+
+    background: #f4ead5;
+
+    border: 1px solid #c8b48d;
+    border-radius: 3px 8px 4px 7px;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.3),
+        inset 0 0 10px rgba(130,100,60,0.12);
+
+    z-index: 1;
+
+    animation: photo-float 5s ease-in-out infinite;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+
+    border: 1px solid #d6c5a4;
+}
+
+
+.greeting-card {
+    position: relative;
+    z-index: 5;
+
+    width: min(480px, 90vw);
+    min-height: 550px;
+
+    padding: 50px 45px;
+
+    background: #f8f0dc;
+    color: #514638;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* Vintage decorative edges */
+    border: 2px solid #bba782;
+    outline: 1px solid #d2c09c;
+    outline-offset: -9px;
+
+    border-radius: 4px 18px 5px 16px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.35),
+        inset 0 0 35px rgba(160,130,85,0.12);
+}
+
+
+.greeting-card::before,
+.greeting-card::after {
+    content: "✧";
+    position: absolute;
+
+    font-size: 23px;
+    color: #ad9165;
+}
+
+.greeting-card::before {
+    top: 18px;
+    left: 22px;
+}
+
+.greeting-card::after {
+    bottom: 18px;
+    right: 22px;
+}
